@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Auto-Transition Slideshow</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#195de6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white">
+    <div class="relative flex h-screen w-full flex-col overflow-hidden">
+        <!-- Top App Bar -->
+        <div class="flex items-center bg-transparent p-4 pb-2 justify-between z-10">
+            <div class="flex size-12 shrink-0 items-center justify-start">
+                <button class="flex items-center justify-center p-2 rounded-full hover:bg-white/10">
+                    <span class="material-symbols-outlined text-white">arrow_back_ios</span>
+                </button>
+            </div>
+            <div class="flex flex-col items-center">
+                <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Travel Memories</h2>
+                <p class="text-white/60 text-xs font-medium">12 Photos</p>
+            </div>
+            <div class="flex size-12 items-center justify-end">
+                <button class="flex items-center justify-center p-2 rounded-full hover:bg-white/10">
+                    <span class="material-symbols-outlined text-white">share</span>
+                </button>
+            </div>
+        </div>
+        <!-- Main Slideshow Area -->
+        <div class="relative flex-1 flex flex-col justify-center">
+            <!-- Carousel Container -->
+            <div class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth w-full h-full items-center">
+                <!-- Slide 1 -->
+                <div class="flex-none w-full h-full snap-center flex items-center justify-center p-4">
+                    <div class="w-full h-full bg-center bg-no-repeat bg-cover rounded-xl shadow-2xl relative overflow-hidden"
+                        data-alt="Majestic snow-capped mountain range at sunrise"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBjvxQuNBsREKG6QmUpJNPyUcwde7oZm_W1F4dhHeTOPaGdPhqCypF1gUZvuz7ZoHpqOlCFXXyXmzpjX_Rk8JDbtciLgJGLwS3SXJZQELydPr8ArWVAy58XzWpXIE9tdvYPvb7B7MezMianO9lcLrEa_occWJ4h9XDjs1ND-v7ilO5SgCtEqXSAUZeQPTY7No55K1xDJlCsOOYTbtuzYqPEVTTbnGwUELcrFK6gl9eWQxXKL5D3MrL5tVtcYVjVqglAv6COKFiE-Do");'>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
+                            <p class="text-white text-xl font-bold">Mount Rainier National Park</p>
+                            <p class="text-white/80 text-sm">Washington, USA</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="flex-none w-full h-full snap-center flex items-center justify-center p-4">
+                    <div class="w-full h-full bg-center bg-no-repeat bg-cover rounded-xl shadow-2xl relative overflow-hidden"
+                        data-alt="Dense evergreen forest shrouded in morning mist"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEpw8cYZrL7O3vrcDQmsnkJ7GYo9Wf9Ij6BJnk6mgfuy4rMUwN8GdLYUG0Oe88P5kR19p5Ctq2MKGqFtk6VFQg1YTvhUdKiC0GPnkL-0d7YiUSoy-bojRDUiXrhTsgBImjuSlGlu0sOykbhRdZYLgikyp5sbza5C4Adim58kn--FTVgm-9v_43EhaCxs13GpaN23pMdEEqJdirHm5YI_exWfiw7K9ctlXP8qJwVTuIZN19T0XLQX1p5vr0OT7xeyIW3GAVjTxI3fk");'>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
+                            <p class="text-white text-xl font-bold">Olympic Forest</p>
+                            <p class="text-white/80 text-sm">Deep Wilderness</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Page Indicators (Overlayed) -->
+            <div class="absolute bottom-8 left-0 right-0 z-20 flex w-full flex-row items-center justify-center gap-3">
+                <div class="h-1.5 w-6 rounded-full bg-primary shadow-sm"></div>
+                <div class="h-1.5 w-1.5 rounded-full bg-white/40"></div>
+                <div class="h-1.5 w-1.5 rounded-full bg-white/40"></div>
+                <div class="h-1.5 w-1.5 rounded-full bg-white/40"></div>
+            </div>
+        </div>
+        <!-- Controls Section -->
+        <div class="bg-background-dark/80 backdrop-blur-md pb-10 pt-6 px-4">
+            <!-- Button Group -->
+            <div class="flex justify-center max-w-[480px] mx-auto">
+                <div class="flex flex-1 gap-4 items-center">
+                    <!-- Pause/Play Toggle -->
+                    <button
+                        class="flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors">
+                        <span class="material-symbols-outlined fill-icon text-3xl">pause</span>
+                    </button>
+                    <!-- Next Button (Primary Action) -->
+                    <button
+                        class="flex flex-1 items-center justify-center gap-2 rounded-xl h-14 bg-primary text-white text-base font-bold tracking-[0.015em] hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                        <span>Next Photo</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Navigation Bar -->
+            <div class="mt-8 flex gap-2 border-t border-white/5 pt-4">
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-white/40 hover:text-white"
+                    href="#">
+                    <span class="material-symbols-outlined">grid_view</span>
+                    <span class="text-[10px] font-medium">Gallery</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-white/40 hover:text-white"
+                    href="#">
+                    <span class="material-symbols-outlined">collections</span>
+                    <span class="text-[10px] font-medium">Albums</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+                    <span class="material-symbols-outlined fill-icon">slideshow</span>
+                    <span class="text-[10px] font-medium">Slideshow</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-white/40 hover:text-white"
+                    href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-[10px] font-medium">Settings</span>
+                </a>
+            </div>
+        </div>
+        <!-- iOS Safe Area Spacer -->
+        <div class="h-2 bg-background-dark"></div>
+    </div>
+</body>
+
+</html>

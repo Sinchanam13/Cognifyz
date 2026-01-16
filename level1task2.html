@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Elements UI</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2bee79",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102217",
+                        "card-dark": "#182c21",
+                        "input-dark": "#111814",
+                    },
+                    fontFamily: {
+                        display: ["Spline Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white">
+
+    <div class="max-w-md mx-auto min-h-screen p-4 space-y-6">
+
+        <!-- 1️⃣ STATE TOGGLE -->
+        <section class="bg-white dark:bg-card-dark p-6 rounded-3xl border border-gray-100 dark:border-white/5">
+            <h2 class="text-xl font-bold mb-4">State Toggle</h2>
+
+            <div class="flex flex-col items-center gap-5">
+                <div id="stateIndicator"
+                    class="relative size-28 rounded-full bg-input-dark flex items-center justify-center border-4 border-gray-200 dark:border-[#22362b] transition-all">
+                    <div class="absolute inset-0 rounded-full bg-primary opacity-20 blur-xl"></div>
+                    <span id="stateIcon" class="material-symbols-outlined text-primary text-5xl z-10">light_mode</span>
+                </div>
+
+                <button onclick="toggleState()"
+                    class="w-full h-14 rounded-full bg-primary text-background-dark font-bold text-lg">
+                    Tap to Change
+                </button>
+            </div>
+        </section>
+
+        <!-- 2️⃣ GREETING -->
+        <section class="bg-white dark:bg-card-dark p-6 rounded-3xl border border-gray-100 dark:border-white/5">
+            <h2 class="text-xl font-bold mb-4">Time Greeting</h2>
+
+            <div class="flex flex-col gap-4">
+                <div class="h-24 flex flex-col justify-center items-center rounded-3xl bg-gray-50 dark:bg-input-dark">
+                    <span class="text-xs uppercase text-gray-400">Current Status</span>
+                    <span id="greetingText" class="text-primary text-2xl font-bold">---</span>
+                </div>
+
+                <button onclick="showGreeting()" class="h-14 rounded-full bg-gray-800 text-white font-bold">
+                    Get Greeting
+                </button>
+            </div>
+        </section>
+
+        <!-- 3️⃣ CALCULATOR -->
+        <section class="bg-white dark:bg-card-dark p-6 rounded-3xl border border-gray-100 dark:border-white/5">
+            <h2 class="text-xl font-bold mb-4">Quick Math</h2>
+
+            <div class="flex gap-3">
+                <input id="num1" type="number" placeholder="0"
+                    class="w-full h-14 rounded-2xl text-center bg-gray-50 dark:bg-input-dark font-bold text-xl" />
+                <span class="flex items-center text-gray-400">+</span>
+                <input id="num2" type="number" placeholder="0"
+                    class="w-full h-14 rounded-2xl text-center bg-gray-50 dark:bg-input-dark font-bold text-xl" />
+            </div>
+
+            <button onclick="calculateSum()"
+                class="mt-4 h-14 w-full rounded-full bg-primary text-background-dark font-bold text-lg">
+                Calculate
+            </button>
+
+            <div class="mt-4 flex justify-between items-center bg-gray-900 dark:bg-input-dark p-4 rounded-2xl">
+                <span class="text-gray-400 uppercase text-sm">Total</span>
+                <span id="result" class="text-primary text-3xl font-bold">0</span>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ✅ JAVASCRIPT -->
+    <script>
+        /* 1. Toggle state */
+        let active = false;
+
+        function toggleState() {
+            const indicator = document.getElementById("stateIndicator");
+            const icon = document.getElementById("stateIcon");
+
+            active = !active;
+
+            if (active) {
+                indicator.style.backgroundColor = "#2bee79";
+                icon.textContent = "dark_mode";
+                icon.style.color = "#102217";
+            } else {
+                indicator.style.backgroundColor = "";
+                icon.textContent = "light_mode";
+                icon.style.color = "#2bee79";
+            }
+        }
+
+        /* 2. Greeting */
+        function showGreeting() {
+            const hour = new Date().getHours();
+            let msg = "";
+
+            if (hour < 12) msg = "Good Morning ☀️";
+            else if (hour < 18) msg = "Good Afternoon 🌤️";
+            else msg = "Good Evening 🌙";
+
+            document.getElementById("greetingText").innerText = msg;
+        }
+
+        /* 3. Calculator */
+        function calculateSum() {
+            const a = Number(document.getElementById("num1").value);
+            const b = Number(document.getElementById("num2").value);
+            document.getElementById("result").innerText = a + b;
+        }
+    </script>
+
+</body>
+
+</html>

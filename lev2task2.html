@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Webpage</title>
+
+    <style>
+        /* ---------- Base Styles ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ---------- Header & Navigation ---------- */
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        /* ---------- Hamburger Menu ---------- */
+        #menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ---------- Hero Section ---------- */
+        .hero {
+            height: 60vh;
+            background: url("https://picsum.photos/1200/600") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-text {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+        }
+
+        .hero-text p {
+            margin-top: 0.5rem;
+        }
+
+        /* ---------- Content Section ---------- */
+        .content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .content h2 {
+            margin-bottom: 1rem;
+        }
+
+        /* ---------- Media Queries (RESPONSIVE) ---------- */
+        @media (max-width: 768px) {
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #1f2937;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                padding: 1rem 0;
+                border-top: 1px solid #374151;
+            }
+
+            #menu-toggle:checked+.hamburger+.nav-links {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">MyWebsite</div>
+
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="hamburger">☰</label>
+
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Image -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Responsive Web Design</h1>
+            <p>Works perfectly on all screen sizes</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content">
+        <h2>Welcome</h2>
+        <p>
+            This webpage uses CSS media queries to adapt its layout for different devices.
+            The navigation menu collapses into a hamburger menu on smaller screens using
+            only HTML and CSS.
+        </p>
+    </section>
+
+</body>
+
+</html>
